@@ -1,0 +1,19 @@
+{% extends 'pagina_base/base.html' %}
+{% load static %}
+{% block titulo %}Eliminar Lugar {% endblock titulo %}
+{% block contenido %}
+<div class="container mt-4 bg-danger text-white p-4 rounded">
+    <h1>Eliminar Lugar</h1>
+    <p>¿Está seguro que desea eliminar el siguiente lugar?</p>
+    <ul>
+        <li><strong>Código:</strong> {{ lugar.id_lugar }}</li>
+        <li><strong>Descripción:</strong> {{ lugar.descripcion }}</li>
+    </ul>
+    
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-dark">Confirmar Eliminación</button>
+        <a class="btn btn-outline-dark" href="{% url 'lista_lugar' %}">Cancelar</a>
+    </form>
+</div>
+{% endblock contenido %}

@@ -1,0 +1,32 @@
+{% extends 'pagina_base/base.html' %}
+{% load static %}
+{% block titulo %}Alta de Lugar {% endblock titulo %}
+{% block contenido %}
+<div class="container mt-4 bg-primary text-white p-4 rounded">
+    <h1>Alta de Lugar</h1>
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="descripcion" class="form-label">Descripción:</label>
+            <input type="text" class="form-control" id="descripcion" name="descripcion" required>
+            <label for="direccion" class="form-label">Dirección:</label>
+            <input type="text" class="form-control" id="direccion" name="direccion
+" required>
+            <label for="localidad" class="form-label">Localidad:</label>
+            <input type="text" class="form-control" id="localidad" name="localidad" required>
+            <label for="supervisor" class="form-label">Supervisor:</label>
+            <select class="form-select" id="supervisor" name="supervisor">
+                <option value="">Seleccione un supervisor</option>
+                {% for supervisor in supervisores %}
+                    <option value="{{ supervisor.id_supervisor }}">{{ supervisor.nombre_apellido }}</option>
+                {% endfor %}
+            </select>
+            
+        </div>
+         <button><a href="/lugar/lista_lugar">volver</a></button>
+
+
+
+    </form>
+</div>
+{% endblock contenido %}

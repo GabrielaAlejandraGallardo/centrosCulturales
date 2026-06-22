@@ -1,0 +1,41 @@
+{% extends 'pagina_base/base.html' %}
+{% load static %}
+{% block titulo %}Lista de Lugares {% endblock titulo %}
+{% block contenido %}
+<div class="container mt-4 bg-white text-white p-4 rounded">
+    <h1>Lista de Lugares</h1>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Código Lugar</th>
+                <th>Descripción</th>
+                <th>Dirección </th>
+                <th>Localidad</th>
+                 <th>Supervisor</th>
+
+
+            </tr>
+        </thead>
+<tbody>
+    {% for lugar in lugares %}
+    <tr>
+        <td>{{ lugar.descripcion }}</td>
+        <td>{{ lugar.direccion }}</td>
+        <td>{{ lugar.localidad }}</td>
+        <td>{{ lugar.supervisor.nombre_apellido }}</td>
+        <td>
+            <a class="btn btn-outline-danger" href="{% url 'eliminacion_lugar' lugar.id_lugar %}">
+                Eliminar
+            </a>
+            <a class="btn btn-outline-primary" href="{% url 'modificaciones_lugar' lugar.id_lugar %}">
+                Modificar
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</tbody>
+    </table>
+
+    <a class="btn btn-primary" href="{% url 'alta_lugar' %}">Agregar Lugar</a>
+</div>
+{% endblock contenido %}

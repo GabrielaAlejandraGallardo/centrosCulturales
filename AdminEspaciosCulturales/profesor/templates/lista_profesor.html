@@ -1,0 +1,40 @@
+{% extends 'pagina_base/base.html' %}
+{% load static %}
+{% block titulo %}Lista de Profesores {% endblock titulo %}
+{% block contenido %}
+    <h1>Lista de Profesores</h1>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>DNI</th>
+                <th>Nombre y Apellido</th>
+                <th>Contacto</th>
+                <th>Especialidad</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for profesor in profesores %}
+            <tr>
+                <td>{{ profesor.id_profesor }}</td>
+                <td>{{ profesor.dni }}</td>
+                <td>{{ profesor.nombre_apellido }}</td>
+                <td>{{ profesor.contacto }}</td>
+                <td>{{ profesor.id_especialidad }}</td>
+                <td>{{ profesor.email }}</td>
+                    <td>
+                        <a class="btn btn-danger " href="{% url 'eliminacion_profesores' profesor.id_profesor %}">
+                            Eliminar
+                        </a>
+                        <a class="btn btn-warning" href="{% url 'modificaciones_profesores' profesor.id_profesor %}">
+                            Modificar
+                        </a>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a class="btn btn-primary active" href="{% url 'alta_profesores' %}">Agregar Profesor</a>
+  
+{% endblock contenido %}
+

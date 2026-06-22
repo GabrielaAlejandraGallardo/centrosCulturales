@@ -1,0 +1,48 @@
+{% extends 'pagina_base/base.html' %}
+{% load static %}
+{% block titulo %}Alta de Disciplina{% endblock titulo %}
+{% block contenido %}
+<div class="container mt-4 bg-primary text-white p-4 rounded">
+    <h1>Alta de Disciplina</h1>
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="description" class="form-label">Descripción:</label>
+            <input type="text" class="form-control" id="description" name="description" required>   
+                <label for="profesor" class="form-label">Profesor:</label>  
+            <select class="form-select" id="profesor" name="profesor" required>
+                <option value="">Seleccione un profesor</option>
+                {% for prof in profesores %}
+                    <option value="{{ prof.id_profesor }}">{{ prof.nombre }}</option>
+                {% endfor %}        
+            </select>
+             <label for="lugar" class="form-label">Lugar:</label>   
+            <select class="form-select" id="lugar" name="lugar" required>
+                <option value="">Seleccione un lugar</option>
+                {% for lug in lugares %}
+                    <option value="{{ lug.id_lugar }}">{{ lug.descripcion }}</option>
+                {% endfor %}    
+            </select>
+             <label for="horario" class="form-label">Horario:</label>
+            <input type="text" class="form-control" id="horario" name="horario" required>
+            
+             <label for="fecha_inicio" class="form-label">Fecha de Inicio:</label>
+            <input type="date" class="form-control" id="fecha_inicio" name="fecha_inicio" required>
+             <label for="fecha_fin" class="form-label">Fecha de Fin:</label>
+            <input type="date" class="form-control" id="fecha_fin" name="fecha_fin" required>   
+
+
+        </div>
+       
+    <a class="btn btn-secondary text-white"
+   href="{% url 'lista_disciplina' %}">
+   Volver
+</a>
+      <button type="submit" class="btn btn-dark" href="{% url 'lista_disciplina' %}">Guardar</button>
+      <a class="btn btn-outline-dark" href="{% url 'lista_disciplina' %}">Cancelar</a>
+  
+    </form>
+
+
+</div>
+{% endblock contenido %}
