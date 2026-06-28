@@ -26,8 +26,6 @@ def lista_lugar(request):
     return render(request, "lista_lugar.html", {"lugares": lugares})
 
 
-
-
 def alta_lugar(request):
     if request.method == "POST":
         descripcion = request.POST.get("descripcion")
@@ -36,9 +34,9 @@ def alta_lugar(request):
             lugar.save()
         return redirect("lista_lugar")  # Redirige a la vista que lista lugares
 
-    # Si es GET, mostramos la lista de depósitos
-    depositos = Lugar.objects.all()
-    return render(request, "alta_lugar.html", {"depositos": depositos})
+    # Si es GET, mostramos el formulario con supervisores
+    supervisores = Supervisor.objects.all()
+    return render(request, "alta_lugar.html", {"supervisores": supervisores})
 
 
 def eliminacion_lugar(request, id_lugar):
@@ -64,7 +62,6 @@ def modificaciones_lugar(request, id_lugar):
     return render(request, "modificacion_lugar.html", {"lugar": lugar})
 
 
-
 # funciones para Supervisor
 def lista_supervisor(request):
     supervisores = Supervisor.objects.all()
@@ -72,15 +69,22 @@ def lista_supervisor(request):
 
 
 def alta_supervisor(request):
-    supervisor = Supervisor.objects.all()
+    # En GET mostramos el formulario
     if request.method == "POST":
         nombre_apellido = request.POST.get("nombre_apellido")
         contacto = request.POST.get("contacto")
+
         if nombre_apellido and contacto:  # Validación básica
-            nuevo_supervisor = Supervisor(nombre_apellido=nombre_apellido, contacto=contacto)
+            nuevo_supervisor = Supervisor(
+                nombre_apellido=nombre_apellido, contacto=contacto
+            )
             nuevo_supervisor.save()
-        return redirect("lista_supervisor")  # Redirige a la vista que lista supervisores
-       
+
+        return redirect(
+            "lista_supervisor"
+        )  # Redirige a la vista que lista supervisores
+
+    return render(request, "alta_supervisor.html")
 
 
 def eliminacion_supervisor(request, id_supervisor):
@@ -89,7 +93,6 @@ def eliminacion_supervisor(request, id_supervisor):
         supervisor.delete()
         return redirect("lista_supervisor")
     return render(request, "elimina_supervisor.html", {"supervisor": supervisor})
-
 
 
 def modificacion_supervisor(request, id_supervisor):
@@ -103,4 +106,3 @@ def modificacion_supervisor(request, id_supervisor):
             supervisor.save()
         return redirect("lista_supervisor")
     return render(request, "modificacion_supervisor.html", {"supervisor": supervisor})
-

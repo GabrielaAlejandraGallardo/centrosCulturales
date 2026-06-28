@@ -13,7 +13,7 @@
             <select class="form-select" id="profesor" name="profesor" required>
                 <option value="">Seleccione un profesor</option>
                 {% for prof in profesores %}
-                    <option value="{{ prof.id_profesor }}">{{ prof.nombre }}</option>
+                <option value="{{ prof.id_profesor }}">{{ prof.nombre_apellido }}</option>
                 {% endfor %}        
             </select>
              <label for="lugar" class="form-label">Lugar:</label>   

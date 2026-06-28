@@ -17,8 +17,10 @@ from django.db.models import Sum, Count
 
 # --- Disciplinas
 
+
 def inicio(request):
     return render(request, "pagina_base/inicio.html")
+
 
 def lista_disciplina(request):
     disciplinas = Disciplina.objects.all()
@@ -46,10 +48,15 @@ def alta_disciplina(request):
         return redirect("lista_disciplina")
 
     lugar = Lugar.objects.all()
+    profesor = Profesor.objects.all()
 
     return render(
         request,
         "alta_disciplina.html",
+        {
+            "lugares": lugar,
+            "profesores": profesor,
+        },
     )
 
 

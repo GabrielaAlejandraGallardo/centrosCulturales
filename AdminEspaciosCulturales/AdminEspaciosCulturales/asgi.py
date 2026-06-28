@@ -11,6 +11,6 @@ import os
 
 from django.core.asgi import get_asgi_application
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'AdminFarmacia.settings')
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'AdminEspaciosCulturales.settings')
 
 application = get_asgi_application()

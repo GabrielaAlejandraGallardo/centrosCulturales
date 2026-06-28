@@ -24,7 +24,7 @@
             <tr>
                 <td>{{ dis.id_disciplina }}</td>
                 <td>{{ dis.descripcion }}</td>
-                <td>{{ dis.id_profesor.nombre }}</td>
+                <td>{{ dis.id_profesor.nombre_apellido }}</td>
                 <td>{{ dis.id_lugar.descripcion }}</td>
                 <td>{{ dis.horario }}</td>
                 <td>{{ dis.fecha_inicio }}</td>
@@ -32,10 +32,10 @@
               
             
                 <td>
-                    <a class="btn btn-danger" href="{% url 'elimina_disciplina' dis.id_disciplina %}">
+                    <a class="btn btn-danger" href="{% url 'eliminacion_disciplina' dis.id_disciplina %}">
                         Eliminar
                     </a>
-                    <a class="btn btn-light" href="{% url 'modifica_disciplina' dis.id_disciplina %}">
+                    <a class="btn btn-light" href="{% url 'modificaciones_disciplina' dis.id_disciplina %}">
                         Modificar
                     </a>
                     

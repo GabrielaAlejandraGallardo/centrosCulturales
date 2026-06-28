@@ -1,0 +1,20 @@
+{% extends 'pagina_base/base.html' %}
+{% load static %}
+{% block titulo %}Eliminar Supervisor {% endblock titulo %}
+{% block contenido %}
+<div class="container mt-4 bg-danger text-white p-4 rounded">
+    <h1>Eliminar Supervisor</h1>
+    <p>¿Está seguro que desea eliminar el siguiente supervisor?</p>
+    <ul>
+        <li><strong>Código:</strong> {{ supervisor.id_supervisor }}</li>
+        <li><strong>Nombre y Apellido:</strong> {{ supervisor.nombre_apellido }}</li>
+        <li><strong>Contacto:</strong> {{ supervisor.contacto }}</li>
+    </ul>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-dark">Confirmar Eliminación</button>
+        <a class="btn btn-outline-dark" href="{% url 'lista_supervisor' %}">Cancelar</a>
+    </form>
+</div>
+{% endblock contenido %}
