@@ -30,8 +30,9 @@ def lista_disciplina(request):
 def alta_disciplina(request):
     if request.method == "POST":
         description = request.POST.get("description")
-        profesor = request.POST.get("id_profesor")
-        lugar = request.POST.get("id_lugar")
+        # En el formulario el select usa name="profesor" y name="lugar"
+        profesor = request.POST.get("profesor")
+        lugar = request.POST.get("lugar")
         horario = request.POST.get("horario")
         fecha_inicio = request.POST.get("fecha_inicio")
         fecha_fin = request.POST.get("fecha_fin")
@@ -78,7 +79,7 @@ def modificaciones_disciplina(request, id_disciplina):
         disciplina.fecha_inicio = request.POST.get("fecha_inicio")
         disciplina.fecha_fin = request.POST.get("fecha_fin")
 
-        Disciplina.save()
+        disciplina.save()
         return redirect("lista_disciplina")
 
     lugar = Lugar.objects.all()
@@ -89,7 +90,7 @@ def modificaciones_disciplina(request, id_disciplina):
         "modificacion_disciplina.html",
         {
             "disciplina": disciplina,
-            "lugar": lugar,
-            "profesor": profesor,
+            "lugares": lugar,
+            "profesores": profesor,
         },
     )

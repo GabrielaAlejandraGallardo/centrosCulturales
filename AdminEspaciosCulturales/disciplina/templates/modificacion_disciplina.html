@@ -9,18 +9,19 @@
         <div class="mb-3">
             <label for="descripcion" class="form-label">Descripción:</label>
             <input type="text" class="form-control" id="descripcion" name="description" value="{{ disciplina.descripcion }}" required>
-            <label for="profesor" class="form-label">Profesor:</label>
-            <select class="form-select" id="profesor" name="profesor" required>
+               <label for="profesor" class="form-label">Profesor:</label>  
+            <select class="form-select" id="profesor" name="id_profesor" required>
                 <option value="">Seleccione un profesor</option>
-                {% for profesor in profesores %}
-                    <option value="{{ profesor.id_profesor }}" {% if profesor.id_profesor == disciplina.id_profesor_id %}selected{% endif %}>{{ profesor.nombre }}</option>
-                {% endfor %}
-            <label for="lugar" class="form-label">Lugar:</label>
-            <select class="form-select" id="lugar" name="lugar" required>
+                {% for prof in profesores %}
+                <option value="{{ prof.id_profesor }}" {% if prof.id_profesor == disciplina.id_profesor_id %}selected{% endif %}>{{ prof.nombre_apellido }}</option>
+                {% endfor %}        
+            </select>
+             <label for="lugar" class="form-label">Lugar:</label>   
+            <select class="form-select" id="lugar" name="id_lugar" required>
                 <option value="">Seleccione un lugar</option>
-                {% for lugar in lugares %}
-                    <option value="{{ lugar.id_lugar }}" {% if lugar.id_lugar == lugar.id_lugar %}selected{% endif %}>{{ lugar.descripcion }}</option>
-                {% endfor %}
+                {% for lug in lugares %}
+                    <option value="{{ lug.id_lugar }}">{{ lug.descripcion }}</option>
+                {% endfor %}    
             </select>
             <label for="horario" class="form-label">Horario:</label>
             <input type="text" class="form-control" id="horario" name="horario" value="{{ disciplina.horario }}" required>
