@@ -22,10 +22,10 @@
         <tbody>
             {% for dis in disciplinas %}
             <tr>
-                <td>{{ dis.id_disciplina }}</td>
-                <td>{{ dis.descripcion }}</td>
-                <td>{{ dis.id_profesor.nombre_apellido }}</td>
-                <td>{{ dis.id_lugar.descripcion }}</td>
+              <td>{{ dis.id_disciplina }}</td>
+                <td>{{ dis.description }}</td>
+                <td>{% if dis.id_profesor %}{{ dis.id_profesor.nombre_apellido }}{% else %}-{% endif %}</td>
+                <td>{% if dis.id_lugar %}{{ dis.id_lugar.descripcion }}{% else %}-{% endif %}</td>
                 <td>{{ dis.horario }}</td>
                 <td>{{ dis.fecha_inicio }}</td>
                 <td>{{ dis.fecha_fin }}</td>

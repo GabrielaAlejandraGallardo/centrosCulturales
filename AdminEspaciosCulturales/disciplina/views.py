@@ -63,7 +63,7 @@ def alta_disciplina(request):
 def eliminacion_disciplina(request, id_disciplina):
     disciplina = Disciplina.objects.get(id_disciplina=id_disciplina)
     if request.method == "POST":
-        Disciplina.delete()
+        disciplina.delete()
         return redirect("lista_disciplina")
     return render(request, "elimina_disciplina.html", {"disciplina": disciplina})
 

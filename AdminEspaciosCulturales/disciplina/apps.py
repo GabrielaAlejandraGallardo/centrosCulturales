@@ -8,6 +8,8 @@ class DisciplinaConfig(AppConfig):
 class LugarConfig(AppConfig):
     name='lugar'   
     
+class ProfesorConfig(AppConfig):
+    name='profesor'    
 
     
     
